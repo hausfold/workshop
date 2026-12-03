@@ -18,9 +18,9 @@
 # come back empty — so adding one is a decision, not a tweak.
 set -euo pipefail
 
-# The workshop dir. Overridable because CI checks out ONE repo at a time: the
-# drift job clones the workshop and the repo under test side by side into a
-# scratch dir and points this at it, rather than needing all eight present.
+# The workshop dir, every family checkout inside it. Overridable for a tree laid
+# out anywhere else; the drift workflow points it at the workshop it clones the
+# whole family into.
 ROOT="${ISSUE_TEMPLATES_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 
 # Where a repo's checkout is. Every family repo is a subdirectory of the
